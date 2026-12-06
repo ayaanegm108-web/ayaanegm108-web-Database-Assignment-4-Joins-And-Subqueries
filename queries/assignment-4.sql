@@ -257,3 +257,22 @@ where Price >(SELECT AVG(Price)
 				  FROM academic.Courses
 				  )
 ORDER BY Price DESC , Code ASC
+
+-- Task 16 ##############################################################################################
+
+WITH Ranked AS (
+    SELECT C.Code,
+           C.Title,
+           C.CreditHours,
+           C.Price,
+           DENSE_RANK() OVER (ORDER BY C.CreditHours DESC) AS CreditRank
+    FROM academic.Courses AS C
+    WHERE C.IsActive = 1
+)
+SELECT Code,
+       Title        AS Course,
+       CreditHours  AS [Credit Hours],
+       Price
+FROM Ranked
+WHERE CreditRank <= 2
+ORDER BY CreditHours DESC, Price DESC, Code ASC;
