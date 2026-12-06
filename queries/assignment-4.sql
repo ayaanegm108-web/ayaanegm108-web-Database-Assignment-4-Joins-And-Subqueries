@@ -80,3 +80,17 @@ INNER JOIN finance.Invoices AS I
 ON I.Id = P.InvoiceId
 ORDER BY Invoice ASC , [Paid At (UTC)] DESC
 
+-- Task 7 ##############################################################################################
+
+SELECT C.Title AS Course,
+	   S.SectionCode AS Section,
+	   T.Name AS Term,
+	   S.Capacity AS Seats,
+	   DATEDIFF(DAY,T.StartDate,T.EndDate) AS [Term Lengh (days)]
+FROM academic.Courses AS C
+INNER JOIN delivery.Sections AS S
+ON C.Id =S.CourseId
+INNER JOIN delivery.AcademicTerms AS T
+ON  S.TermId = T.Id
+ORDER BY T.StartDate DESC , Section ASC
+
