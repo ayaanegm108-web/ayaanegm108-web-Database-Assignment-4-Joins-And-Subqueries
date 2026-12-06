@@ -220,3 +220,28 @@ GROUP BY C.Id, C.Code, C.Title, C.PassingScore
 HAVING COUNT(E.FinalScore) >= 10
    AND AVG(E.FinalScore * 1.0) >= 85
 ORDER BY AVG(E.FinalScore * 1.0) DESC, C.Code ASC;
+
+
+-- Task 14 ##############################################################################################
+SELECT  DATEPART(YEAR , E.EnrolledAtUtc) AS [Year] ,                               --YEAR(E.EnrolledAtUtc) AS Year,
+			    DATEPART(MONTH , E.EnrolledAtUtc) AS [Month #],
+				DATENAME(MONTH , E.EnrolledAtUtc) AS [Month],
+				COUNT(*) AS Enrollments,
+				COUNT(DISTINCT E.StudentId) AS Students,
+				COUNT(DISTINCT  S.CourseId) AS Cources
+FROM delivery.Enrollments AS E
+INNER JOIN delivery.Sections AS S
+ON S.Id = E.SectionId
+WHERE DATEPART(YEAR, E.EnrolledAtUtc) = DATEPART(YEAR, SYSUTCDATETIME())
+GROUP BY --E.EnrolledAtUtc,
+         DATEPART(YEAR , E.EnrolledAtUtc),
+         DATEPART(MONTH , E.EnrolledAtUtc),
+		 DATENAME(MONTH , E.EnrolledAtUtc)
+HAVING COUNT(*) >= 20
+ORDER BY Year ASC ,  [Month #] ASC
+
+--TEST
+SELECT DISTINCT DATEPART(YEAR , E.EnrolledAtUtc) AS Year,
+DATEPART(MONTH , E.EnrolledAtUtc) AS [Month]             --2026 => 2 , 9 , 10 , 11
+FROM delivery.Enrollments AS E
+ORDER BY Year ASC , Month ASC
