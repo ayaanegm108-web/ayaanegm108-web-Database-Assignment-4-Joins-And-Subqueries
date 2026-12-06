@@ -200,3 +200,23 @@ LEFT JOIN (SELECT SectionId,
 			GROUP BY SectionId) AS seats
 ON seats.SectionId =S.Id
 ORDER BY Occupancy DESC , Section ASC
+
+-- Task 13 ##############################################################################################
+SELECT  C.Code AS Code,
+        C.Title AS Course,
+        COUNT(E.FinalScore) AS Graded,
+        CAST(MAX(E.FinalScore * 1.0) AS DECIMAL(5,2)) AS Highest,
+        CAST(MIN(E.FinalScore * 1.0) AS DECIMAL(5,2)) AS Lowest,
+        CAST(AVG(E.FinalScore * 1.0) AS DECIMAL(5,2)) AS Average,
+        SUM(CASE WHEN E.FinalScore >= C.PassingScore THEN 1 ELSE 0 END) AS Passed,
+        SUM(CASE WHEN E.FinalScore <  C.PassingScore THEN 1 ELSE 0 END) AS Failed
+FROM academic.Courses AS C
+INNER JOIN delivery.Sections AS S
+    ON S.CourseId = C.Id
+INNER JOIN delivery.Enrollments AS E
+    ON E.SectionId = S.Id
+WHERE E.FinalScore IS NOT NULL
+GROUP BY C.Id, C.Code, C.Title, C.PassingScore
+HAVING COUNT(E.FinalScore) >= 10
+   AND AVG(E.FinalScore * 1.0) >= 85
+ORDER BY AVG(E.FinalScore * 1.0) DESC, C.Code ASC;
