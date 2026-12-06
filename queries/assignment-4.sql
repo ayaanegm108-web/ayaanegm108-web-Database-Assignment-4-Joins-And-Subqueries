@@ -28,3 +28,17 @@ FROM academic.Departments AS d
 LEFT JOIN academic.Courses AS c
 ON D.Id = C.DepartmentId
 WHERE c.Title is null
+
+--Task 3 ##############################################################################################
+
+SELECT S.StudentNumber AS [Student No],
+	   CONCAT(U.FirstName,' ', U.LastName) AS [Full Name],
+	   U.Email AS Email,
+	   U.PhoneNumber AS Phone,
+	   CAST(u.CreatedAtUtc AS date) AS Admitted,
+	   DATEDIFF(DAY, u.CreatedAtUtc,GETUTCDATE()) AS [Days Since Admission],
+	   S.CurrentGpa
+FROM [identity].StudentProfiles AS S
+INNER JOIN [identity].Users AS U
+ON s.UserId = U.Id
+ORDER BY  u.CreatedAtUtc DESC , StudentNumber ASC
