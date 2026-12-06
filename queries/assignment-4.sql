@@ -50,3 +50,19 @@ SELECT C.Code,
 	   ,C.Price
 FROM academic.Courses AS C
 ORDER BY CreditHours DESC , C.Code ASC
+
+--Task 5##############################################################################################
+--ERROR => depts not paid since 2024
+SELECT S.StudentNumber AS [Student No],
+	   I.InvoiceNumber AS Invoice,
+	   I.TotalAmount AS Total,
+	   I.PaidAmount AS Paid,
+	   I.TotalAmount - I.PaidAmount AS Remaining,
+	   I.DueAtUtc AS [Due (UTC)],
+	  DATEDIFF(DAY,GETUTCDATE(),I.DueAtUtc) AS [Days Until Due]
+FROM finance.Invoices AS I
+INNER JOIN [identity].StudentProfiles AS S
+ON I.StudentId =S.Id
+WHERE  I.TotalAmount - I.PaidAmount>0
+ORDER BY Remaining DESC , Invoice ASC
+
