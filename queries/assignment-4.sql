@@ -94,3 +94,22 @@ INNER JOIN delivery.AcademicTerms AS T
 ON  S.TermId = T.Id
 ORDER BY T.StartDate DESC , Section ASC
 
+-- Task 8 ############################################################################################## 
+
+SELECT S.StudentNumber AS [Student No],
+	   CONCAT(U.FirstName,' ',U.LastName) AS [Full Name],
+	   E.SectionId AS Section,
+	   CAST(E.EnrolledAtUtc AS DATETIME) AS [Enrolled At (UTC)],
+	   E.FinalScore AS [Final Score],
+	   CASE WHEN E.FinalGrade IS NULL THEN 'Pending'
+	   ELSE E.FinalGrade
+	   END AS Grade
+FROM [identity].StudentProfiles AS S
+INNER JOIN [identity].Users AS U
+ON S.UserId = U.Id
+INNER JOIN delivery.Enrollments AS E
+ON S.Id = E.StudentId
+INNER JOIN delivery.Sections AS SEC
+ON E.SectionId = SEC.Id
+ORDER BY E.FinalScore DESC , S.StudentNumber ASC
+
