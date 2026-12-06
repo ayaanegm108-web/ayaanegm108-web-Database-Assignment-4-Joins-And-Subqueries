@@ -276,3 +276,20 @@ SELECT Code,
 FROM Ranked
 WHERE CreditRank <= 2
 ORDER BY CreditHours DESC, Price DESC, Code ASC;
+
+
+-- Task 17 ##############################################################################################
+WITH RANKED2 AS (
+					SELECT *,
+					DENSE_RANK() OVER(ORDER BY C.Price DESC) AS PriceRank
+					FROM academic.Courses AS C
+					WHERE C.IsActive = 1
+)
+
+SELECT C.Code,
+	   C.Title AS Course,
+	   C.CreditHours AS [Credit Hours],
+	   C.Price
+FROM RANKED2 AS C
+WHERE  PriceRank = 2
+ORDER BY CreditHours DESC , Course ASC , Code ASC
