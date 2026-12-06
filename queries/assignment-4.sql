@@ -66,3 +66,17 @@ ON I.StudentId =S.Id
 WHERE  I.TotalAmount - I.PaidAmount>0
 ORDER BY Remaining DESC , Invoice ASC
 
+-- Task 6 ##############################################################################################
+SELECT 
+		I.InvoiceNumber AS Invoice,
+		I.TotalAmount AS [Invoice Total],
+		P.Amount AS Payment,
+		P.PaidAtUtc AS [Paid At (UTC)],
+		CASE WHEN PaidAtUtc IS NULL THEN 'No Qualifying Payment'
+		ELSE 'Payment Recorded'
+		END AS Status
+FROM finance.Payments AS P
+INNER JOIN finance.Invoices AS I
+ON I.Id = P.InvoiceId
+ORDER BY Invoice ASC , [Paid At (UTC)] DESC
+
