@@ -182,3 +182,21 @@ ON E.SectionId = SEC.Id
 INNER JOIN academic.Courses AS C
 ON SEC.CourseId = C.Id
 ORDER BY Course ASC , Score DESC
+
+
+-- Task 12 ############################################################################################## 
+SELECT  C.Title AS Course ,
+		S.SectionCode AS Section,
+		S.Capacity AS Capacity,
+		ISNULL(n,0) AS [Seats Taken],
+		S.Capacity-ISNULL(n,0) AS [Seats Left],
+		CAST(ISNULL(n, 0) * 100.0 / S.Capacity AS decimal(5,2)) AS Occupancy--> رقمين بعدالعلامه(تقريب
+FROM academic.Courses AS C
+INNER JOIN delivery.Sections AS S
+ON C.Id = S.CourseId
+LEFT JOIN (SELECT SectionId,
+			COUNT(*) AS n
+			FROM delivery.Enrollments
+			GROUP BY SectionId) AS seats
+ON seats.SectionId =S.Id
+ORDER BY Occupancy DESC , Section ASC
