@@ -8,3 +8,14 @@ FROM academic.Courses AS c
 INNer Join academic.Departments AS d
 on c.DepartmentId =d.Id
 ORDER BY Price DESC
+
+
+--Task 2 ############################################################################################## 
+SELECT D.Code AS [Dep Code],
+	   d.Name AS Department,
+	   c.Code AS [Course Code] ,
+	   c.Title AS Course 
+FROM academic.Departments AS d
+LEFT JOIN academic.Courses AS c
+ON D.Id = C.DepartmentId
+ORDER BY Course ASC
