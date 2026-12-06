@@ -42,3 +42,11 @@ FROM [identity].StudentProfiles AS S
 INNER JOIN [identity].Users AS U
 ON s.UserId = U.Id
 ORDER BY  u.CreatedAtUtc DESC , StudentNumber ASC
+
+--Task 4 ##############################################################################################
+SELECT C.Code,
+	   C.Title,
+	   C.CreditHours
+	   ,C.Price
+FROM academic.Courses AS C
+ORDER BY CreditHours DESC , C.Code ASC
