@@ -314,3 +314,28 @@ SELECT  RES.[Departement Name],
 		RES.Price
 FROM RES
 WHERE PriceRank = 1
+
+
+-- Task 19 ##############################################################################################
+
+SELECT  D.Name AS Department,
+		 COUNT(*) AS [Graded Courses],
+	    CAST(AVG ([Courses Avg])  AS DECIMAL(5,2)) AS [Department Average]
+FROM academic.Courses AS C
+INNER JOIN 
+(SELECT S.CourseId ,
+	   AVG(E.FinalScore*1.0) AS [Courses Avg]
+FROM delivery.Enrollments AS E
+INNER JOIN delivery.Sections AS S
+ON E.SectionId = S.Id
+WHERE E.FinalScore IS NOT NULL
+GROUP BY S.CourseId ) AS RES
+ON  RES.CourseId =C.Id
+INNER JOIN academic.Departments AS D
+ON D.Id = C.DepartmentId
+GROUP BY D.Id , D.Name
+ORDER BY [Department Average] DESC , Department ASC
+
+--TEST
+SELECT *
+FROM academic.Departments -- 18 DEP , 3 DELETED => 15 FOR NOW
