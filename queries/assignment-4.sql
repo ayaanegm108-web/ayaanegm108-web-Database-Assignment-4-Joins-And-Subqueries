@@ -130,3 +130,31 @@ ON C.Id = M.CourseId
 LEFT JOIN content.Lessons AS L
 ON M.Id = L.ModuleId
 ORDER BY Course ASC , Module ASC , LESSON ASC
+
+
+-- Task 10 ##############################################################################################
+SELECT I.EmployeeNumber AS [Employee No],
+	   CONCAT(U.FirstName,' ', U.LastName) AS Instructor,
+	   I.AcademicTitle AS Title,
+	   C.Title AS Course,
+	   S.SectionCode AS Section,
+	   DATEDIFF(MONTH,HireDate,GETUTCDATE()) AS [Months of Service],
+	   CASE WHEN  I.AcademicTitle IN ('Assistant Professor' , 'Teaching Assistant') THEN 'Supporting Instructor'
+	   WHEN  I.AcademicTitle IN ('Lecturer','Professor') THEN 'Lead Instructor'
+	   END AS Responsibility
+FROM [identity].InstructorProfiles AS I
+INNER JOIN [Identity].Users AS U
+ON I.UserId = U.Id
+JOIN academic.Departments AS D
+ON D.Id = I.DepartmentId
+INNER JOIN academic.Courses AS C
+ON D.Id = C.DepartmentId
+INNER JOIN delivery.Sections AS S
+ON S.CourseId = C.Id
+ORDER BY HireDate ASC , Instructor ASC
+
+--a little help
+SELECT DISTINCT AcademicTitle
+FROM [identity].InstructorProfiles --Assistant Professor/Teaching Assistant =>Lead Instructor
+								   -- Lecturer / Professor  => Supporting Instructor
+
