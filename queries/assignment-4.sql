@@ -19,3 +19,12 @@ FROM academic.Departments AS d
 LEFT JOIN academic.Courses AS c
 ON D.Id = C.DepartmentId
 ORDER BY Course ASC
+
+--just for test => no departement is empty !!!
+SELECT
+	   d.Name AS Department,
+	   c.Title AS Course 
+FROM academic.Departments AS d
+LEFT JOIN academic.Courses AS c
+ON D.Id = C.DepartmentId
+WHERE c.Title is null
