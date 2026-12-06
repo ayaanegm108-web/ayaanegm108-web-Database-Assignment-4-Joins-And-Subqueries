@@ -293,3 +293,24 @@ SELECT C.Code,
 FROM RANKED2 AS C
 WHERE  PriceRank = 2
 ORDER BY CreditHours DESC , Course ASC , Code ASC
+
+
+-- Task 18 ##############################################################################################
+WITH RES AS (
+      SELECT C.Code AS [Course Code],
+			 C.Title AS Course,
+			 C.Price,
+			 D.Name AS [Departement Name],
+	         DENSE_RANK() OVER (PARTITION BY D.Id 
+	                            ORDER BY C.Price DESC)AS PriceRank
+	  FROM academic.Departments AS D 
+	  INNER JOIN academic.Courses AS C
+	  ON D.Id = C.DepartmentId
+	  WHERE C.IsActive=1
+    )
+SELECT  RES.[Departement Name],
+        RES.[Course Code] ,
+		RES.Course,
+		RES.Price
+FROM RES
+WHERE PriceRank = 1
