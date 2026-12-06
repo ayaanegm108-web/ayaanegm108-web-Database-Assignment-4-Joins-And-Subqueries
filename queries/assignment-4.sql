@@ -158,3 +158,27 @@ SELECT DISTINCT AcademicTitle
 FROM [identity].InstructorProfiles --Assistant Professor/Teaching Assistant =>Lead Instructor
 								   -- Lecturer / Professor  => Supporting Instructor
 
+
+-- Task 11 ##############################################################################################
+SELECT STU.StudentNumber AS [Student No],
+	   CONCAT(U.FirstName,' ',U.LastName) AS Name,
+	   C.Code AS Code,
+	   C.Title AS Course,
+	   SEC.SectionCode AS Section,
+	   C.PassingScore [Pass Mark],
+	   E.FinalScore AS Score,
+	   E.FinalScore - C.PassingScore AS [Difference],
+	   CASE WHEN E.FinalScore - C.PassingScore >0 THEN 'Passed'
+	        WHEN E.FinalScore - C.PassingScore<=0 THEN 'Failed'
+			ELse 'Pending'
+		END AS Result
+FROM [identity].StudentProfiles AS STU
+INNER JOIN [identity].Users AS U
+ON U.Id = STU.UserId
+INNER JOIN delivery.Enrollments AS E
+ON STU.Id =E.StudentId
+INNER JOIN delivery.Sections AS SEC
+ON E.SectionId = SEC.Id
+INNER JOIN academic.Courses AS C
+ON SEC.CourseId = C.Id
+ORDER BY Course ASC , Score DESC
