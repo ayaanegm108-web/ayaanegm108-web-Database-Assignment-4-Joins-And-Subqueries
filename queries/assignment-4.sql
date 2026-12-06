@@ -113,3 +113,20 @@ INNER JOIN delivery.Sections AS SEC
 ON E.SectionId = SEC.Id
 ORDER BY E.FinalScore DESC , S.StudentNumber ASC
 
+
+-- Task 9 ##############################################################################################
+SELECT C.Title AS Course ,
+	   M.Title AS Module,
+	   L.Title AS Lesson,
+	   ISNULL(L.EstimatedMinutes ,0) AS Minutes,
+	   CASE WHEN M.Title IS NULL THEN 'Module Missing'  --> مفسش داتا
+	   WHEN L.Title IS NULL THEN 'Lesson Missing'       --> مفيش داتا 
+	   WHEN  L.IsPublished =0 THEN 'Draft'
+	   ELSE 'Ready'
+	   END AS Status
+FROM academic.Courses AS C
+LEFT JOIN content.CourseModules AS M
+ON C.Id = M.CourseId
+LEFT JOIN content.Lessons AS L
+ON M.Id = L.ModuleId
+ORDER BY Course ASC , Module ASC , LESSON ASC
