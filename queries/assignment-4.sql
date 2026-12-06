@@ -245,3 +245,15 @@ SELECT DISTINCT DATEPART(YEAR , E.EnrolledAtUtc) AS Year,
 DATEPART(MONTH , E.EnrolledAtUtc) AS [Month]             --2026 => 2 , 9 , 10 , 11
 FROM delivery.Enrollments AS E
 ORDER BY Year ASC , Month ASC
+
+
+-- Task 15 ##############################################################################################
+
+SELECT c.Code,
+	   Title, 
+	   Price
+FROM academic.Courses AS c
+where Price >(SELECT AVG(Price)
+				  FROM academic.Courses
+				  )
+ORDER BY Price DESC , Code ASC
